@@ -66,7 +66,7 @@ class SequentialWorkflow:
 </ParamField>
 
 <ParamField path="agents" type="List[Union[Agent, Callable]]" required>
-  List of agents or callables to execute in sequence. Cannot be None or empty.
+  List of agents or callables to execute in sequence. Cannot be None or empty. Steps are looked up by name, so two different agents or nested workflows cannot share the same name (`agent_name` or `name`); construction raises `ValueError` if they do. Repeating the same agent object is allowed.
 </ParamField>
 
 <ParamField path="max_loops" type="int" default="1">
